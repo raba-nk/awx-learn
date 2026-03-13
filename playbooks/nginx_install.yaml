@@ -1,0 +1,33 @@
+---
+- hosts: all
+  become: true
+  tasks:
+    - name: Gather facts
+      ansible.builtin.setup:
+
+    - name: Check user
+      command: whoami
+      register: who
+
+    - debug:
+        var: who.stdout
+
+    - name: Install nginx on Ubuntu
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+      when: ansible_os_family == 'Debian'
+
+    - name: Install nginx on RedHat
+      ansible.builtin.yum:
+        name: nginx
+        state: present
+      become: true
+      when: ansible_os_family == 'RedHat'
+
+    - name: Enable and start Nginx service on both Ubuntu and RedHat
+      ansible.builtin.service:
+        name: nginx
+        enabled: true
+        state: started
+      become: true

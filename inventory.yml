@@ -1,0 +1,8 @@
+---
+
+all:
+  hosts:
+    ubuntu-host:
+      ansible_host: 44.192.31.56
+    redhat-host:
+      ansible_host: 44.200.85.207
